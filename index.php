@@ -4,6 +4,15 @@ require_once 'connexion.php';
 // Récupérer les filières pour la liste déroulante
 $stmt = $pdo->query("SELECT * FROM filieres ORDER BY nom");
 $filieres = $stmt->fetchAll();
+
+// Récupérer les étudiants avec leur filière (jointure)
+$stmt2 = $pdo->query("
+    SELECT etudiants.id, etudiants.nom, etudiants.prenom, filieres.nom AS filiere
+    FROM etudiants
+    JOIN filieres ON etudiants.filiere_id = filieres.id
+    ORDER BY etudiants.nom
+");
+$etudiants = $stmt2->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -41,6 +50,39 @@ $filieres = $stmt->fetchAll();
             </div>
             <button type="submit" class="btn btn-primary">Ajouter</button>
         </form>
+    </div>
+
+    <!-- TABLEAU DES ÉTUDIANTS -->
+    <div class="table-container">
+        <h2>Liste des étudiants</h2>
+
+        <?php if (count($etudiants) === 0): ?>
+            <p style="text-align:center; color:#999;">Aucun étudiant enregistré pour l'instant.</p>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Filière</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($etudiants as $etudiant): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($etudiant['nom']) ?></td>
+                            <td><?= htmlspecialchars($etudiant['prenom']) ?></td>
+                            <td><?= htmlspecialchars($etudiant['filiere']) ?></td>
+                            <td>
+                                <a href="update.php?id=<?= $etudiant['id'] ?>" class="btn btn-warning">Modifier</a>
+                                <a href="delete.php?id=<?= $etudiant['id'] ?>" class="btn btn-danger">Supprimer</a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
     </div>
 
     <script src="assets/js/script.js"></script>
