@@ -76,7 +76,8 @@ $etudiants = $stmt2->fetchAll();
                             <td><?= htmlspecialchars($etudiant['filiere']) ?></td>
                             <td>
                                 <a href="update.php?id=<?= $etudiant['id'] ?>" class="btn btn-warning">Modifier</a>
-                                <a href="delete.php?id=<?= $etudiant['id'] ?>" class="btn btn-danger">Supprimer</a>
+                                <a href="delete.php?id=<?= $etudiant['id'] ?>" class="btn btn-danger"onclick="return confirm('Voulez-vous vraiment supprimer cet étudiant ?')">Supprimer
+</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
